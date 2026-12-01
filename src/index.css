@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+
+/* Базовые стили */
+body {
+  background-color: #1e293b;
+
+  background-image: radial-gradient(#334155 1px, transparent 1px);
+
+  background-size: 20px 20px;
+
+  min-height: 100vh;
+}
+
+@theme {
+  /* В v4 кастомные экраны прописываются так */
+  --breakpoint-xxs: 320px;
+  --breakpoint-xs: 360px;
+  --breakpoint-sm-md: 480px;
+}
+
+@layer components {
+  /* Контейнер: Mobile-first. Сначала стили для телефона, затем md: префиксы */
+  .app-container {
+    @apply xs:p-4 mx-auto w-full max-w-7xl bg-slate-700 p-2 font-sans text-slate-100 transition-colors duration-200;
+  }
+
+  /* Универсальная кнопка-ссылка */
+  .link-button {
+    @apply cursor-pointer rounded-md bg-yellow-400 px-4 py-2 text-center font-semibold text-black shadow-sm transition-colors duration-200 hover:bg-yellow-500;
+  }
+
+  /* Основная кнопка формы */
+  .form-submit-btn {
+    @apply relative w-full cursor-pointer overflow-hidden rounded-xl font-black tracking-widest uppercase transition-all;
+    @apply bg-yellow-400 text-blue-900 shadow-lg shadow-yellow-900/20;
+
+    /* Адаптивные паддинги: компактнее на мобилках */
+    @apply px-4 py-3 md:px-6 md:py-4;
+
+    /* Эффекты при наведении и нажатии */
+    @apply hover:-translate-y-0.5 hover:bg-yellow-300 active:translate-y-0 active:scale-[0.98];
+
+    /* Состояние Disabled (объединено в одну строку для краткости) */
+    @apply disabled:cursor-not-allowed disabled:bg-gray-500 disabled:text-gray-300 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0;
+  }
+}
+
+/* В v4 для простых утилит лучше использовать новую директиву @utility */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
